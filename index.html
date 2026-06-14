@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joki Mobile Legends</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+/* Navbar */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 10%;
+    background:rgba(0,0,0,0.7);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#facc15;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#facc15;
+}
+
+/* Hero */
+.hero{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+    background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.8)),
+    url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content h1{
+    font-size:60px;
+    margin-bottom:15px;
+    color:#facc15;
+}
+
+.hero-content p{
+    font-size:20px;
+    margin-bottom:25px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    background:#facc15;
+    color:black;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+/* Layanan */
+.services{
+    padding:80px 10%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:40px;
+    color:#facc15;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:#facc15;
+}
+
+/* Harga */
+.pricing{
+    padding:80px 10%;
+    background:#111827;
+}
+
+.price-box{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.price-card{
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.price-card h3{
+    color:#facc15;
+    margin-bottom:10px;
+}
+
+.price{
+    font-size:35px;
+    margin:15px 0;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:30px;
+    background:black;
+    color:#aaa;
+}
+/* KALKULATOR HARGA */
+
+.calculator{
+    max-width:700px;
+    margin:80px auto;
+    padding:40px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(250,204,21,0.15);
+}
+
+.calculator h2{
+    font-size:35px;
+    color:#facc15;
+    margin-bottom:30px;
+}
+
+.calculator select{
+    width:100%;
+    padding:18px;
+    font-size:18px;
+    border:none;
+    border-radius:15px;
+    outline:none;
+    background:#1e293b;
+    color:white;
+    cursor:pointer;
+    margin-bottom:25px;
+}
+
+.calculator select:hover{
+    border:1px solid #facc15;
+}
+
+.calculator option{
+    background:#111827;
+    color:white;
+}
+
+#hasil{
+    font-size:50px;
+    color:#facc15;
+    font-weight:bold;
+    margin-top:20px;
+    text-shadow:
+        0 0 10px #facc15,
+        0 0 20px #facc15,
+        0 0 30px #facc15;
+}
+
+.price-info{
+    margin-top:20px;
+    color:#cbd5e1;
+    font-size:15px;
+}
+/* TESTIMONI */
+
+#testimoni{
+    padding:80px 10%;
+    background:#0f172a;
+}
+
+#testimoni h2{
+    text-align:center;
+    font-size:40px;
+    color:#facc15;
+    margin-bottom:50px;
+}
+
+.testimonial-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.testimonial{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:25px;
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+.testimonial:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px rgba(250,204,21,0.25);
+}
+
+.testimonial::before{
+    content:"❝";
+    position:absolute;
+    top:10px;
+    left:15px;
+    font-size:60px;
+    color:rgba(250,204,21,0.15);
+}
+
+.rating{
+    color:#facc15;
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+.review{
+    color:#e2e8f0;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.user{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.avatar{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#facc15,#f59e0b);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    color:black;
+}
+
+.user-info h4{
+    color:white;
+}
+
+.user-info p{
+    color:#94a3b8;
+    font-size:14px;
+}
+.testimonial{
+    opacity:0;
+    transform:translateY(40px);
+    animation:fadeUp .8s ease forwards;
+}
+
+.testimonial:nth-child(2){
+    animation-delay:.2s;
+}
+
+.testimonial:nth-child(3){
+    animation-delay:.4s;
+}
+
+@keyframes fadeUp{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+.testimonial-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+@media (max-width:768px){
+
+    #testimoni,
+    .services,
+    .pricing,
+    .calculator{
+        padding:60px 20px;
+    }
+
+    #testimoni h2,
+    .section-title{
+        font-size:30px;
+    }
+
+    .testimonial{
+        padding:20px;
+    }
+
+    .review{
+        font-size:14px;
+    }
+
+}
+.hero-content h1{
+    font-size:60px;
+}
+.hero-content h1{
+    font-size:clamp(2rem,5vw,4rem);
+}
+/* ORDER SECTION */
+
+.order{
+    padding:100px 20px;
+    text-align:center;
+    background:linear-gradient(
+        135deg,
+        #111827,
+        #0f172a
+    );
+    position:relative;
+    overflow:hidden;
+}
+
+.order::before{
+    content:'';
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:#facc15;
+    filter:blur(180px);
+    opacity:.1;
+    top:-100px;
+    left:-100px;
+}
+
+.order::after{
+    content:'';
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:#3b82f6;
+    filter:blur(180px);
+    opacity:.1;
+    bottom:-100px;
+    right:-100px;
+}
+
+.order h2{
+    font-size:clamp(2rem,4vw,3rem);
+    color:#facc15;
+    margin-bottom:20px;
+    position:relative;
+    z-index:2;
+}
+
+.order p{
+    max-width:700px;
+    margin:auto;
+    color:#cbd5e1;
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:40px;
+    position:relative;
+    z-index:2;
+}
+.wa-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    padding:18px 40px;
+
+    background:linear-gradient(
+        135deg,
+        #25D366,
+        #1ebe5d
+    );
+
+    color:white;
+    text-decoration:none;
+
+    font-size:18px;
+    font-weight:700;
+
+    border-radius:50px;
+
+    transition:.3s ease;
+    position:relative;
+    z-index:2;
+
+    box-shadow:
+    0 0 20px rgba(37,211,102,.4);
+}
+
+.wa-button:hover{
+    transform:translateY(-5px) scale(1.03);
+
+    box-shadow:
+    0 0 30px rgba(37,211,102,.7),
+    0 0 60px rgba(37,211,102,.3);
+}
+@media(max-width:768px){
+
+    .order{
+        padding:70px 20px;
+    }
+
+    .order p{
+        font-size:16px;
+    }
+
+    .wa-button{
+        width:100%;
+        max-width:320px;
+        padding:16px;
+    }
+
+}
+/* ==========================
+   PAKET JOKI
+========================== */
+
+.pricing{
+    padding:100px 20px;
+    background:#0f172a;
+}
+
+.pricing h2{
+    text-align:center;
+    font-size:clamp(2rem,4vw,3rem);
+    color:#facc15;
+    margin-bottom:15px;
+}
+
+.pricing-subtitle{
+    text-align:center;
+    color:#94a3b8;
+    margin-bottom:50px;
+}
+
+.pricing-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    max-width:1400px;
+    margin:auto;
+}
+
+.price-card{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:25px;
+
+    padding:35px 25px;
+
+    position:relative;
+
+    transition:.3s ease;
+
+    overflow:hidden;
+}
+
+.price-card:hover{
+    transform:translateY(-10px);
+
+    border-color:#facc15;
+
+    box-shadow:
+    0 10px 30px rgba(250,204,21,.15);
+}
+
+.price-card h3{
+    color:white;
+    font-size:24px;
+    margin-bottom:20px;
+}
+
+.price{
+    font-size:42px;
+    font-weight:700;
+    color:#facc15;
+    margin-bottom:25px;
+}
+
+.price-card ul{
+    list-style:none;
+    margin-bottom:25px;
+}
+
+.price-card ul li{
+    padding:10px 0;
+    color:#cbd5e1;
+    border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.price-card ul li:last-child{
+    border:none;
+}
+
+.price-card button{
+    width:100%;
+    border:none;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    background:#facc15;
+    color:#111827;
+
+    font-weight:700;
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.price-card button:hover{
+    transform:scale(1.03);
+}
+
+/* BADGE TERLARIS */
+
+.popular{
+    border:2px solid #facc15;
+    transform:scale(1.03);
+}
+
+.popular:hover{
+    transform:scale(1.06);
+}
+
+.badge{
+    position:absolute;
+
+    top:15px;
+    right:-35px;
+
+    background:#facc15;
+    color:black;
+
+    padding:8px 40px;
+
+    font-size:12px;
+    font-weight:bold;
+
+    transform:rotate(45deg);
+}
+@media (max-width:768px){
+
+    .pricing{
+        padding:70px 15px;
+    }
+
+    .pricing-container{
+        gap:20px;
+    }
+
+    .price-card{
+        padding:25px 20px;
+    }
+
+    .price-card h3{
+        font-size:20px;
+    }
+
+    .price{
+        font-size:34px;
+    }
+
+}
+
+@media (max-width:480px){
+
+    .price{
+        font-size:28px;
+    }
+
+    .price-card{
+        border-radius:18px;
+    }
+
+}
+.promo-bubble{
+    position:fixed;
+
+    right:20px;
+    bottom:100px;
+
+    width:280px;
+
+    background:white;
+
+    color:#111827;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.15);
+
+    z-index:9998;
+
+    animation:slideUp .5s ease;
+}
+
+.promo-bubble a{
+    text-decoration:none;
+    color:#111827;
+    font-size:14px;
+    line-height:1.6;
+    font-weight:500;
+}
+
+.close-bubble{
+    position:absolute;
+    top:8px;
+    right:10px;
+
+    cursor:pointer;
+    color:#64748b;
+}
+
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:768px){
+
+    .promo-bubble{
+        width:220px;
+        right:15px;
+        bottom:90px;
+        font-size:13px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<div class="promo-bubble" id="promoBubble">
+    <a href="https://wa.me/6285860612529?text=Halo%20Saya%20Tertarik%20Untuk%20Membuat%20Website%20Seperti%20ChennJoki.com" target="_blank">
+        🚀 Ingin membuat website seperti ini?
+        <br>
+        Klik di sini untuk mengetahui informasi selanjutnya.
+    </a>
+    <script>
+function closeBubble(){
+    document.getElementById("promoBubble").style.display = "none";
+}
+</script>
+
+    <span class="close-bubble" onclick="closeBubble()">✕</span>
+</div>
+
+<a
+    href="https://wa.me/6285860612529?text=Halo%20Saya%20Tertarik%20Untuk%20Membuat%20Website%20Seperti%20ChennJoki.com"
+    class="floating-chat"
+    target="_blank">
+
+    <span></span>
+    <p>Website Murah & Profesional</p>
+
+</a>
+
+<nav>
+    <div class="logo">Chennjoki</div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#testimoni" class="btn-secondary">Testimoni</a></li>
+        <li><a href="#harga">Harga</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="badge">🔥 Jasa Joki Terpercaya #1</span>
+
+        <h1>
+            Push Rank Mobile Legends
+            <br>
+            Cepat • Aman • Bergaransi
+        </h1>
+
+        <p>
+            Dari Warrior sampai Mythical Immortal.
+            Ribuan pelanggan telah mempercayakan akun mereka kepada kami.
+        </p>
+
+        <div class="hero-btn">
+            <a href="#harga" class="btn-primary">
+                💎 Lihat Harga
+            </a>
+
+            <a href="#testimoni" class="btn-secondary">
+                ⭐ Testimoni
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="pricing" id="harga">
+
+    <h2>💎 Daftar Harga Joki</h2>
+
+    <p class="pricing-subtitle">
+        Pilih paket sesuai kebutuhan Anda
+    </p>
+
+    <div class="pricing-container">
+
+        <div class="price-card">
+            <h3>Elite</h3>
+            <div class="price">Rp 1.000</div>
+
+            <ul>
+                <li>✅ Fast Proses</li>
+                <li>✅ Aman</li>
+                <li>✅ Garansi</li>
+            </ul>
+            <button
+    class="pilih-paket"
+    data-paket="Elite"
+    data-harga="1000">
+
+    Pilih Paket
+
+</button>
+            
+                       
+        </div>
+
+        <div class="price-card">
+            <h3>Master</h3>
+            <div class="price">Rp 1.000</div>
+
+            <ul>
+                <li>✅ Fast Proses</li>
+                <li>✅ Aman</li>
+                <li>✅ Garansi</li>
+            </ul>
+
+            <button
+    class="pilih-paket"
+    data-paket="Master"
+    data-harga="1000">
+
+    Pilih Paket
+
+</button>
+        </div>
+
+        <div class="price-card">
+            <h3>Grandmaster</h3>
+            <div class="price">Rp 2.000</div>
+
+            <ul>
+                <li>✅ Fast Proses</li>
+                <li>✅ Aman</li>
+                <li>✅ Garansi</li>
+            </ul>
+
+            <button
+    class="pilih-paket"
+    data-paket="Grandmaster"
+    data-harga="2000">
+
+    Pilih Paket
+
+</button>
+        </div>
+
+        <div class="price-card">
+            <h3>Epic</h3>
+            <div class="price">Rp 3.000</div>
+
+            <ul>
+                <li>✅ Fast Proses</li>
+                <li>✅ Garansi Bintang</li>
+                <li>✅ Support 24 Jam</li>
+            </ul>
+
+            <button
+    class="pilih-paket"
+    data-paket="Epic"
+    data-harga="3000">
+
+    Pilih Paket
+
+    </button>
+        </div>
+
+        <div class="price-card">
+            <h3>Legend</h3>
+            <div class="price">Rp 4.000</div>
+
+            <ul>
+                <li>✅ Fast Proses</li>
+                <li>✅ Prioritas Order</li>
+                <li>✅ Garansi</li>
+            </ul>
+
+            <button
+    class="pilih-paket"
+    data-paket="Legend"
+    data-harga="4000">
+
+    Pilih Paket
+
+</button>
+        </div>
+
+        <div class="price-card popular">
+
+            <div class="badge">
+                TERLARIS
+            </div>
+
+            <h3>Mythic</h3>
+
+            <div class="price">
+                Rp 6.000
+            </div>
+
+            <ul>
+                <li>✅ Pro Player</li>
+                <li>✅ Fast Proses</li>
+                <li>✅ Garansi</li>
+                <li>✅ Prioritas</li>
+            </ul>
+
+            <button
+    class="pilih-paket"
+    data-paket="Mythic"
+    data-harga="6000">
+
+    Pilih Paket
+
+</button>
+
+        </div>
+
+        <div class="price-card">
+            <h3>Honor</h3>
+
+            <div class="price">
+                Rp 8.000
+            </div>
+
+            <ul>
+                <li>✅ Fast Track</li>
+                <li>✅ Garansi Point</li>
+                <li>✅ Aman 100%</li>
+            </ul>
+
+            <button
+    class="pilih-paket"
+    data-paket="Honor"
+    data-harga="8000">
+
+    Pilih Paket
+
+</button>
+        </div>
+
+        <div class="price-card">
+            <h3>Glory</h3>
+
+            <div class="price">
+                Rp 10.000
+            </div>
+
+            <ul>
+                <li>✅ Prioritas Tinggi</li>
+                <li>✅ Garansi</li>
+                <li>✅ Fast Proses</li>
+            </ul>
+
+            <button
+    class="pilih-paket"
+    data-paket="Glory"
+    data-harga="10000">
+
+    Pilih Paket
+
+</button>
+        </div>
+
+        <div class="price-card">
+            <h3>Immortal</h3>
+
+            <div class="price">
+                Rp 14.000
+            </div>
+
+            <ul>
+                <li>✅ Premium Service</li>
+                <li>✅ Prioritas VIP</li>
+                <li>✅ Garansi Full</li>
+            </ul>
+
+            <button
+    class="pilih-paket"
+    data-paket="Immortal"
+    data-harga="14000">
+
+    Pilih Paket
+
+</button>
+        </div>
+
+        <div class="price-card">
+
+            <h3>Full Grinding</h3>
+
+            <div class="price">
+                Rp 103.000
+            </div>
+
+            <ul>
+                <li>🔥 Sampai Target</li>
+                <li>🔥 Prioritas Utama</li>
+                <li>🔥 Pro Player</li>
+                <li>🔥 Garansi Full</li>
+            </ul>
+
+            <button
+    class="pilih-paket"
+    data-paket="Full Grinding"
+    data-harga="103000">
+
+    Pilih Paket
+
+</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+</section>
+</ul>
+</div>
+
+</div>
+</section>
+
+<section class="calculator">
+
+<section class="calculator">
+
+    <h2>💎 Harga Joki</h2>
+
+    <select id="rank">
+
+        <option value="1000">Elite - Rp 1.000</option>
+        <option value="1000">Master - Rp 1.000</option>
+        <option value="2000">Grandmaster - Rp 2.000</option>
+        <option value="3000">Epic - Rp 3.000</option>
+        <option value="4000">Legend - Rp 4.000</option>
+        <option value="6000">Mythic - Rp 6.000</option>
+        <option value="8000">Honor - Rp 8.000</option>
+        <option value="10000">Glory - Rp 10.000</option>
+        <option value="14000">Immortal - Rp 14.000</option>
+        <option value="103000">Full Grinding - Rp 103.000</option>
+
+    </select>
+
+    <h3 id="hasil">Rp 1.000</h3>
+
+    <a href="#" id="orderWA" class="wa-button">
+        📱 Pesan Sekarang
+    </a>
+    <script>
+const rank = document.getElementById("rank");
+const hasil = document.getElementById("hasil");
+
+function updateHarga() {
+    hasil.textContent =
+        "Rp " +
+        Number(rank.value).toLocaleString("id-ID");
+}
+
+rank.addEventListener("change", updateHarga);
+updateHarga();
+</script>
+
+</section>
+
+</script>
+<script>
+const nomorWA = "6281315913644"; // Ganti dengan nomor WhatsApp admin
+
+document.querySelectorAll(".pilih-paket").forEach(button => {
+
+    button.addEventListener("click", function(){
+
+        const paket = this.dataset.paket;
+        const harga = this.dataset.harga;
+
+        const pesan =
+`Halo Admin 👋
+
+Saya ingin order Joki Mobile Legends.
+
+🏆 Paket : ${paket}
+💰 Harga : Rp ${Number(harga).toLocaleString("id-ID")}
+
+Mohon info lebih lanjut.`;
+
+        window.open(
+            `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`,
+            "_blank"
+        );
+
+    });
+
+});
+</script>
+</script>
+</script>
+
+</section>
+
+<section id="testimoni">
+
+<h2>Testimoni Customer</h2>
+
+<div class="testimonial">
+⭐⭐⭐⭐⭐
+<br>
+"Legend ke Mythic cuma 1 hari. Mantap!"
+<br>
+- Andi
+</div>
+
+<div class="testimonial">
+⭐⭐⭐⭐⭐
+<br>
+"Aman dan admin ramah."
+<br>
+- Rizky
+</div>
+
+<div class="testimonial">
+⭐⭐⭐⭐⭐
+<br>
+"Sudah 3x order selalu puas."
+<br>
+- Budi
+</div>
+
+</section>
+
+<section class="order">
+
+<h2>Siap Push Rank?</h2>
+
+<p>
+Hubungi admin sekarang dan dapatkan promo spesial hari ini.
+</p>
+
+<a
+href="https://wa.me/6281315913644?text=Halo%20Admin%20Joki%20Mobile%20Legends,%20saya%20ingin%20order%20joki%20rank."
+class="wa-button"
+target="_blank">
+
+📱 Pesan Via WhatsApp
+
+</a>
+
+</section>
+
+<footer id="kontak">
+    <h3>Joki Mobile Legends</h3>
+    <p>WhatsApp: 0813-1591-3644</p>
+    <p>© 2026 Joki Mobile Legends. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
